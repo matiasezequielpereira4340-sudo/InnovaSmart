@@ -676,7 +676,7 @@ footer{border-top:1px solid var(--borde);padding:52px 0 96px}
         <div>
           <div class="pc-price"><b data-price>$39.900</b><span data-mod>pago único</span></div>
           <p class="pc-note">Si después contratás la asesoría dentro de los <span data-dias>7</span> días, te descontamos el valor del kit.</p>
-          <a class="btn btn-fill btn-w" id="btn-kit" data-kit href="https://wa.me/5491160374306?text=Hola%2C%20quiero%20el%20Kit%20Importador%20con%20IA" target="_blank" rel="noopener">Quiero el Kit <span class="ar">&#8599;</span></a>
+          <a class="btn btn-fill btn-w" id="btn-kit" data-kit href="https://kit-importador-ia.impultienda.ar/checkout/kit-importador-con-ia">Quiero el Kit <span class="ar">&#8599;</span></a>
         </div>
       </article>
     </div>
@@ -972,10 +972,11 @@ footer{border-top:1px solid var(--borde);padding:52px 0 96px}
 var CONFIG = {
   whatsapp: '5491160374306',
 
-  // TODO: pegar acá el link de pago del Kit Importador con IA.
-  // Mientras quede en '#' o vacío, el botón del kit abre WhatsApp con
+  // Checkout del Kit Importador con IA (se abre en la misma pestaña).
+  // Si queda en '#' o vacío, los botones del kit abren WhatsApp con
   // el mensaje "Hola, quiero el Kit Importador con IA".
-  kitLink: '#',
+  // Si lo cambiás, cambiá también el href de #btn-kit en el HTML.
+  kitLink: 'https://kit-importador-ia.impultienda.ar/checkout/kit-importador-con-ia',
 
   // Días para descontar el kit si después se contrata la asesoría.
   diasDescuentoKit: 7,
@@ -1024,15 +1025,13 @@ var CONFIG = {
   document.querySelectorAll('[data-dias]').forEach(function(el){ el.textContent = CONFIG.diasDescuentoKit; });
   document.querySelectorAll('[data-wa-text]').forEach(function(a){ a.href = wa(a.getAttribute('data-wa-text')); });
 
-  /* botón del kit: link de pago si está cargado, si no WhatsApp */
-  var kitBtn = document.getElementById('btn-kit');
+  /* botones del kit (data-kit): checkout en la misma pestaña; si no hay link, WhatsApp */
   var kl = (CONFIG.kitLink || '').trim();
-  if (kl && kl !== '#'){
-    kitBtn.href = kl;
-    kitBtn.firstChild.textContent = 'Comprar el Kit ';
-  } else {
-    kitBtn.href = wa('Hola, quiero el Kit Importador con IA');
-  }
+  var hayCheckout = kl && kl !== '#';
+  document.querySelectorAll('a[data-kit]').forEach(function(a){
+    if (hayCheckout){ a.href = kl; a.removeAttribute('target'); a.removeAttribute('rel'); }
+    else { a.href = wa('Hola, quiero el Kit Importador con IA'); a.target = '_blank'; a.rel = 'noopener'; }
+  });
 
 
   /* ---------- video del hero: el iframe recién carga al tocar ---------- */
@@ -1050,14 +1049,22 @@ var CONFIG = {
   });
 
   /* ---------- Meta Pixel: eventos de clic ----------
-     Botones del kit (data-kit): InitiateCheckout. Cualquier otro link a
-     WhatsApp: Contact. Se escucha en fase de captura, así el evento sale
-     antes de que se abra el link. */
+     Botones del kit (data-kit): InitiateCheckout y nada más. Cualquier otro
+     link a WhatsApp: Contact y nada más. Se escucha en fase de captura, así
+     el evento sale antes de que se abra el link. Como el checkout abre en la
+     misma pestaña, se espera 300 ms antes de navegar para que Meta reciba el
+     evento (si el píxel no está, se navega sin esperar). */
   document.addEventListener('click', function(e){
     var a = e.target.closest && e.target.closest('a');
     if (!a || typeof window.fbq !== 'function') return;
     if (a.hasAttribute('data-kit')){
       fbq('track', 'InitiateCheckout', {value: P.kit.precio, currency: 'ARS', content_name: P.kit.nombre});
+      var mismaPestana = !a.target && e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
+      if (mismaPestana){
+        e.preventDefault();
+        var url = a.href;
+        setTimeout(function(){ window.location.href = url; }, 300);
+      }
     } else if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(a.href)){
       fbq('track', 'Contact');
     }
