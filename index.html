@@ -8,21 +8,21 @@
 <meta name="keywords" content="importar de china, importaciones argentina, inteligencia artificial para vender, asesoría importación, courier comercial, mercado libre, campañas con IA">
 <meta name="author" content="Matías Ezequiel Pereira">
 <meta name="theme-color" content="#000000">
-<link rel="canonical" href="https://matiasezequielpereira4340-sudo.github.io/InnovaSmart/">
+<link rel="canonical" href="https://innovasmart.net/">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%23000'/%3E%3Crect x='30' y='22' width='11' height='56' fill='%23FF6B1A'/%3E%3Crect x='55' y='38' width='11' height='40' fill='%23fff'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
-<meta property="og:url" content="https://matiasezequielpereira4340-sudo.github.io/InnovaSmart/">
+<meta property="og:url" content="https://innovasmart.net/">
 <meta property="og:site_name" content="InnovaSmart">
 <meta property="og:title" content="InnovaSmart | Importá desde China y vendé con IA">
 <meta property="og:description" content="Te acompañamos a importar desde China hasta que la mercadería llega a tu puerta, y te enseñamos a venderla con inteligencia artificial. +250 clientes asesorados.">
-<meta property="og:image" content="https://matiasezequielpereira4340-sudo.github.io/InnovaSmart/img/og.webp">
+<meta property="og:image" content="https://innovasmart.net/img/og.webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="InnovaSmart | Importá desde China y vendé con IA">
 <meta name="twitter:description" content="Te acompañamos a importar desde China hasta que la mercadería llega a tu puerta, y te enseñamos a venderla con inteligencia artificial. +250 clientes asesorados.">
-<meta name="twitter:image" content="https://matiasezequielpereira4340-sudo.github.io/InnovaSmart/img/og.webp">
+<meta name="twitter:image" content="https://innovasmart.net/img/og.webp">
 <!-- Datos estructurados. Si cambiás un precio, cambialo también acá, en las tarjetas y en CONFIG. -->
 <script type="application/ld+json">
 {
@@ -30,8 +30,8 @@
  "@type": "ProfessionalService",
  "name": "InnovaSmart",
  "description": "Importación desde China e inteligencia artificial para vender: asesoría 1 a 1, cursos y guías.",
- "url": "https://matiasezequielpereira4340-sudo.github.io/InnovaSmart/",
- "image": "https://matiasezequielpereira4340-sudo.github.io/InnovaSmart/img/og.webp",
+ "url": "https://innovasmart.net/",
+ "image": "https://innovasmart.net/img/og.webp",
  "founder": {
   "@type": "Person",
   "name": "Matías Ezequiel Pereira",
@@ -91,6 +91,23 @@
  }
 }
 </script>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2073741346763663');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=2073741346763663&ev=PageView&noscript=1"></noscript>
+<!-- End Meta Pixel Code -->
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -659,7 +676,7 @@ footer{border-top:1px solid var(--borde);padding:52px 0 96px}
         <div>
           <div class="pc-price"><b data-price>$39.900</b><span data-mod>pago único</span></div>
           <p class="pc-note">Si después contratás la asesoría dentro de los <span data-dias>7</span> días, te descontamos el valor del kit.</p>
-          <a class="btn btn-fill btn-w" id="btn-kit" href="https://wa.me/5491160374306?text=Hola%2C%20quiero%20el%20Kit%20Importador%20con%20IA" target="_blank" rel="noopener">Quiero el Kit <span class="ar">&#8599;</span></a>
+          <a class="btn btn-fill btn-w" id="btn-kit" data-kit href="https://wa.me/5491160374306?text=Hola%2C%20quiero%20el%20Kit%20Importador%20con%20IA" target="_blank" rel="noopener">Quiero el Kit <span class="ar">&#8599;</span></a>
         </div>
       </article>
     </div>
@@ -1031,6 +1048,20 @@ var CONFIG = {
       btn.removeAttribute('aria-label'); btn.style.cursor = 'default';
     }, {once:true});
   });
+
+  /* ---------- Meta Pixel: eventos de clic ----------
+     Botones del kit (data-kit): InitiateCheckout. Cualquier otro link a
+     WhatsApp: Contact. Se escucha en fase de captura, así el evento sale
+     antes de que se abra el link. */
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a');
+    if (!a || typeof window.fbq !== 'function') return;
+    if (a.hasAttribute('data-kit')){
+      fbq('track', 'InitiateCheckout', {value: P.kit.precio, currency: 'ARS', content_name: P.kit.nombre});
+    } else if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(a.href)){
+      fbq('track', 'Contact');
+    }
+  }, true);
 
   /* ---------- header ---------- */
   var hd = document.getElementById('hd');
