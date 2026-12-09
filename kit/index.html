@@ -120,6 +120,24 @@ h2 em{font-style:normal;color:var(--accent)}
 .end .lede{margin:0 auto}
 .end .box{max-width:520px;margin:26px auto 0}
 .end .trust{justify-content:center}
+/* siguiente paso */
+.nx{display:grid;gap:14px;margin-top:8px}
+.nx a{display:flex;flex-direction:column;background:var(--negro-2);border:1px solid var(--borde);border-radius:12px;padding:20px;transition:border-color var(--t),transform var(--t)}
+.nx a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.nx .tg{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.nx b{font-size:1.08rem;margin:6px 0 6px}
+.nx p{color:#C4C6C7;font-size:14px;flex:1}
+.nx .pr{margin-top:14px;font-weight:700;display:flex;justify-content:space-between;align-items:center;font-size:15px}
+.nx .pr span{color:var(--accent);font-size:13.5px;font-weight:600}
+.nx .hl{border-color:rgba(var(--accent-rgb),.6)}
+.pf{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.pf a{border:1px solid var(--borde);border-radius:10px;overflow:hidden;background:var(--negro-2)}
+.pf img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top}
+.pf span{display:block;padding:9px 12px;font-size:12.5px;color:#D2D4D5}
+.pf span b{color:#fff}
+.ia-box{margin-top:30px;border:1px solid var(--borde);border-radius:14px;padding:clamp(20px,4vw,30px)}
+.alt{display:block;margin-top:12px;font-size:13.5px;color:#C9CBCC;text-align:center}
+.alt a{color:var(--accent);text-decoration:underline}
 /* barra fija de compra en celular */
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(0,0,0,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--borde);padding:12px var(--gut);display:flex;align-items:center;gap:14px;transform:translateY(110%);transition:transform .3s ease}
 .sticky.on{transform:none}
@@ -137,6 +155,8 @@ footer a{text-decoration:underline}
   .inc{grid-template-columns:1fr 1fr}
   .fit{grid-template-columns:1fr 1fr}
   .tms{grid-template-columns:1fr 1fr 1fr}
+  .nx{grid-template-columns:repeat(3,1fr)}
+  .pf{grid-template-columns:repeat(4,1fr)}
   .me{grid-template-columns:140px 1fr;gap:32px}
   .gar{grid-template-columns:1fr auto;align-items:center}
   .sticky{display:none}
@@ -161,6 +181,7 @@ footer a{text-decoration:underline}
     <div class="price"><b>$39.900</b><span>pago único · acceso inmediato</span></div>
     <a class="btn btn-fill btn-w buy" href="https://kit-importador-ia.impultienda.ar/checkout/kit-importador-con-ia">Quiero el kit por $39.900 →</a>
     <div class="trust"><span>Mercado Pago o tarjeta</span><span>Acceso inmediato por mail</span><span>Garantía de 7 días</span></div>
+    <span class="alt" style="text-align:left">¿Preferís hacerlo acompañado? <a href="#mas">Ver asesorías personalizadas</a></span>
   </div>
   <div class="mock"><img src="kit-mockup.webp" width="1200" height="630" alt="Kit Importador con IA: guía, clases en video y prompts"></div>
 </div></section>
@@ -227,6 +248,33 @@ footer a{text-decoration:underline}
     <h2 style="margin-bottom:10px">Matías Pereira, InnovaSmart</h2>
     <p class="lede">Importo desde China y acompaño a emprendedores argentinos a hacer lo mismo. Armé este kit con lo que explico en cada asesoría, y con las herramientas de IA que uso todos los días.</p>
     <div class="stats"><div><b>+250</b><span>clientes asesorados</span></div><div><b>4</b><span>herramientas propias con IA</span></div></div>
+  </div>
+</div></section>
+
+<!-- SIGUIENTE PASO: ASESORÍAS -->
+<section id="mas" style="padding-top:0"><div class="wrap">
+  <p class="eb">¿Querés ir más allá del kit?</p>
+  <h2>Hacelo <em>conmigo al lado</em></h2>
+  <p class="lede">El kit es el primer paso. Si preferís que lo hagamos juntos, hay tres niveles. Lo que pagaste por el kit se descuenta si contratás dentro de los 7 días.</p>
+  <div class="nx">
+    <a href="/#plan-inicial"><span class="tg">Nivel intermedio</span><b>Plan Inicial</b><p>El curso más acompañamiento para hacer tu primera importación con alguien al lado.</p><div class="pr">$190.000 <span>Ver plan →</span></div></a>
+    <a class="hl" href="/#asesoria"><span class="tg">Personalizada 1 a 1</span><b>Asesoría de Importación</b><p>Hacemos juntos tu importación: videollamada, proveedores verificados, despachante y seguimiento hasta tu puerta.</p><div class="pr">$450.000 <span>Ver asesoría →</span></div></a>
+    <a href="/#asesoria-ia"><span class="tg">Importes o no</span><b>Asesoría de IA para tu negocio</b><p>Aprendés a usar la IA para armar tu página, tu app o la herramienta que tu negocio necesita, sin saber programar.</p><div class="pr">$500.000 <span>Ver asesoría →</span></div></a>
+  </div>
+  <div class="ia-box">
+    <p class="eb">Esto se arma con IA</p>
+    <h2 style="font-size:clamp(1.25rem,1rem + 1.2vw,1.8rem);margin-bottom:8px">Páginas y apps reales, hechas sin programadores</h2>
+    <p class="lede" style="font-size:15px">En el kit ves cómo la IA te ayuda a importar. Con la Asesoría de IA aprendés a armar cosas como estas para tu propio negocio.</p>
+    <div class="pf">
+      <a href="https://importar-calculador-innovasmart-4.onrender.com" target="_blank" rel="noopener"><img src="/img/proyectos/importar.webp" width="800" height="375" alt="ImportAR, hecho con IA" loading="lazy"><span><b>ImportAR</b> · calculadora</span></a>
+      <a href="https://productfinder-ia.vercel.app" target="_blank" rel="noopener"><img src="/img/proyectos/meli-connect.webp" width="800" height="375" alt="MeLi Connect, hecho con IA" loading="lazy"><span><b>MeLi Connect</b> · lector de mercado</span></a>
+      <a href="https://metodo-bambu.com" target="_blank" rel="noopener"><img src="/img/proyectos/metodo-bambu.webp" width="800" height="375" alt="Método Bambú, hecho con IA" loading="lazy"><span><b>Método Bambú</b> · página de venta</span></a>
+      <a href="https://www.vetba.com.ar" target="_blank" rel="noopener"><img src="/img/proyectos/vetba.webp" width="800" height="375" alt="VetBA, hecho con IA" loading="lazy"><span><b>VetBA</b> · directorio web</span></a>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px">
+      <a class="btn btn-fill" href="/#asesoria-ia">Quiero aprender a armar la mía</a>
+      <a class="btn wa" style="border:1px solid var(--borde)" href="https://wa.me/5491160374306?text=Hola%20Mat%C3%ADas%2C%20quiero%20que%20me%20armen%20una%20p%C3%A1gina%20o%20app%20con%20IA." target="_blank" rel="noopener">Prefiero que me la armen</a>
+    </div>
   </div>
 </div></section>
 
