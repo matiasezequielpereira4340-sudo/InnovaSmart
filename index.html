@@ -23,7 +23,74 @@
 <meta name="twitter:title" content="InnovaSmart | Importá desde China y vendé con IA">
 <meta name="twitter:description" content="Te acompañamos a importar desde China hasta que la mercadería llega a tu puerta, y te enseñamos a venderla con inteligencia artificial. +250 clientes asesorados.">
 <meta name="twitter:image" content="https://matiasezequielpereira4340-sudo.github.io/InnovaSmart/img/og.webp">
-<!-- El JSON-LD (datos estructurados con los precios) se genera desde CONFIG, al final de la página. -->
+<!-- Datos estructurados. Si cambiás un precio, cambialo también acá, en las tarjetas y en CONFIG. -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ProfessionalService",
+ "name": "InnovaSmart",
+ "description": "Importación desde China e inteligencia artificial para vender: asesoría 1 a 1, cursos y guías.",
+ "url": "https://matiasezequielpereira4340-sudo.github.io/InnovaSmart/",
+ "image": "https://matiasezequielpereira4340-sudo.github.io/InnovaSmart/img/og.webp",
+ "founder": {
+  "@type": "Person",
+  "name": "Matías Ezequiel Pereira",
+  "jobTitle": "Importador y mentor"
+ },
+ "areaServed": {
+  "@type": "Country",
+  "name": "Argentina"
+ },
+ "contactPoint": {
+  "@type": "ContactPoint",
+  "contactType": "sales",
+  "telephone": "+54-9-11-6037-4306",
+  "availableLanguage": "Spanish"
+ },
+ "hasOfferCatalog": {
+  "@type": "OfferCatalog",
+  "name": "Productos InnovaSmart",
+  "itemListElement": [
+   {
+    "@type": "Offer",
+    "name": "Kit Importador con IA",
+    "price": "39900",
+    "priceCurrency": "ARS"
+   },
+   {
+    "@type": "Offer",
+    "name": "Plan Inicial",
+    "price": "190000",
+    "priceCurrency": "ARS"
+   },
+   {
+    "@type": "Offer",
+    "name": "Asesoría 1 a 1 de Importación",
+    "price": "450000",
+    "priceCurrency": "ARS"
+   },
+   {
+    "@type": "Offer",
+    "name": "Asesoría de Mercado Libre",
+    "price": "400000",
+    "priceCurrency": "ARS"
+   },
+   {
+    "@type": "Offer",
+    "name": "Asesoría de IA",
+    "price": "500000",
+    "priceCurrency": "ARS"
+   },
+   {
+    "@type": "Offer",
+    "name": "Combo Importá y Vendé",
+    "price": "800000",
+    "priceCurrency": "ARS"
+   }
+  ]
+ }
+}
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -122,6 +189,23 @@ h3{font-weight:600;font-size:1.12rem;line-height:1.3}
 .h-act .btn{flex:1 1 100%}
 .h-badge{display:flex;align-items:baseline;gap:9px;color:#D6D8D8;font-size:13.5px;margin-top:22px}
 .h-badge b{font-size:1.6rem;font-weight:700;color:var(--accent)}
+
+/* ---------- VIDEO DEL HERO (miniatura, el iframe carga al tocar) ---------- */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr)}
+.hero-vid{margin-top:28px;display:flex;justify-content:center}
+.yt{position:relative;display:block;width:100%;max-width:340px;aspect-ratio:9/16;border:0;padding:0;cursor:pointer;
+  border-radius:18px;overflow:hidden;background:#111;outline:2px solid rgba(var(--accent-rgb),.55);outline-offset:0;
+  box-shadow:0 20px 50px rgba(var(--accent-rgb),.22),0 8px 24px rgba(0,0,0,.5)}
+.yt img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.yt:hover img{transform:scale(1.03)}
+.yt::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.65) 100%)}
+.yt-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:68px;height:68px;border-radius:999px;
+  background:var(--accent);color:#000;display:flex;align-items:center;justify-content:center;padding-left:4px;
+  box-shadow:0 8px 30px rgba(var(--accent-rgb),.5);transition:transform var(--t)}
+.yt:hover .yt-play{transform:translate(-50%,-50%) scale(1.08)}
+.yt-lbl{position:absolute;left:0;right:0;bottom:16px;z-index:2;text-align:center;color:#fff;font-size:13px;font-weight:600;letter-spacing:.04em}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:599px){.yt{max-width:300px}}
 
 /* ---------- CARD-CTA SÓLIDA ---------- */
 .cta-s{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;
@@ -370,6 +454,11 @@ footer{border-top:1px solid var(--borde);padding:52px 0 96px}
 }
 @media(min-width:900px){
   .sp{grid-template-columns:1fr 1fr}
+  .hero-grid{grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"txt vid" "cta vid";column-gap:clamp(32px,4vw,64px);align-items:end}
+  .hero-txt{grid-area:txt}
+  .hero-cta{grid-area:cta}
+  .hero-vid{grid-area:vid;margin-top:0;align-self:center}
+  .hero .dsp{font-size:clamp(2.2rem,5.4vw,5.4rem)}
   .vd-grid{grid-template-columns:1.4fr .6fr}
   .ft{grid-template-columns:1.2fr 1fr}
   .pc-grid.g3{grid-template-columns:repeat(3,1fr);align-items:stretch}
@@ -443,15 +532,26 @@ footer{border-top:1px solid var(--borde);padding:52px 0 96px}
   <div class="hero-bg">
     <img src="img/hero.webp" alt="Contenedores de carga en un puerto: el circuito de importación desde China a Argentina" width="1024" height="572" fetchpriority="high" decoding="async">
   </div>
-  <div class="wrap">
+  <div class="wrap hero-grid">
+    <div class="hero-txt">
     <p class="eb">Importación + inteligencia artificial</p>
     <h1 class="dsp">Importá desde China y vendé con <em>inteligencia artificial</em></h1>
     <p class="lede">Te acompañamos desde elegir el producto hasta que la mercadería llega a tu puerta. Y te enseñamos a usar la IA para venderla: campañas, web, fotos y contenido, sin depender de agencias.</p>
+    </div>
+    <div class="hero-vid">
+      <button class="yt" type="button" data-yt="YCra4T6Q0Is" aria-label="Reproducir el video de presentación de InnovaSmart">
+        <img src="https://i.ytimg.com/vi/YCra4T6Q0Is/hqdefault.jpg" alt="Video de presentación de InnovaSmart" width="480" height="360" decoding="async" onerror="this.style.visibility='hidden'">
+        <span class="yt-play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="yt-lbl">Mirá la presentación</span>
+      </button>
+    </div>
+    <div class="hero-cta">
     <div class="h-act">
-      <a class="btn btn-fill" data-wa-text="Hola Matías, quiero empezar con InnovaSmart. ¿Por dónde arranco?" href="#contacto" target="_blank" rel="noopener">Quiero empezar <span class="ar">&#8594;</span></a>
+      <a class="btn btn-fill" data-wa-text="Hola Matías, quiero empezar con InnovaSmart. ¿Por dónde arranco?" href="https://wa.me/5491160374306?text=Hola%20Mat%C3%ADas%2C%20quiero%20empezar%20con%20InnovaSmart.%20%C2%BFPor%20d%C3%B3nde%20arranco%3F" target="_blank" rel="noopener">Quiero empezar <span class="ar">&#8594;</span></a>
       <a class="btn btn-line" href="#kit">Ver el Kit Importador con IA</a>
     </div>
     <p class="h-badge"><b>+250</b>clientes asesorados</p>
+    </div>
   </div>
 </section>
 
@@ -546,8 +646,8 @@ footer{border-top:1px solid var(--borde);padding:52px 0 96px}
       <div class="rung-h"><span class="rung-n">ESCALÓN 1</span><span class="rung-t">Aprendé a tu ritmo</span></div>
       <article class="pc pc-wide" data-prod="kit">
         <div>
-          <span class="pc-tag">Pago único en Hotmart</span>
-          <h3 data-name></h3>
+          <span class="pc-tag">Pago único · acceso inmediato</span>
+          <h3 data-name>Kit Importador con IA</h3>
           <p style="color:var(--gris-txt);font-size:14.5px">Todo el material para entender la importación y empezar a usar la IA en tu negocio.</p>
           <ul class="pc-req">
             <li>Curso en video "Domina la Importación".</li>
@@ -557,9 +657,9 @@ footer{border-top:1px solid var(--borde);padding:52px 0 96px}
           </ul>
         </div>
         <div>
-          <div class="pc-price"><b data-price></b><span data-mod></span></div>
-          <p class="pc-note">Si después contratás la asesoría dentro de los <span data-dias></span> días, te descontamos el valor del kit.</p>
-          <a class="btn btn-fill btn-w" id="btn-kit" href="#contacto" target="_blank" rel="noopener">Quiero el Kit <span class="ar">&#8599;</span></a>
+          <div class="pc-price"><b data-price>$39.900</b><span data-mod>pago único</span></div>
+          <p class="pc-note">Si después contratás la asesoría dentro de los <span data-dias>7</span> días, te descontamos el valor del kit.</p>
+          <a class="btn btn-fill btn-w" id="btn-kit" href="https://wa.me/5491160374306?text=Hola%2C%20quiero%20el%20Kit%20Importador%20con%20IA" target="_blank" rel="noopener">Quiero el Kit <span class="ar">&#8599;</span></a>
         </div>
       </article>
     </div>
@@ -569,12 +669,12 @@ footer{border-top:1px solid var(--borde);padding:52px 0 96px}
       <article class="pc pc-wide" data-prod="inicial">
         <div>
           <span class="pc-tag">Nivel intermedio</span>
-          <h3 data-name></h3>
+          <h3 data-name>Plan Inicial</h3>
           <p style="color:var(--gris-txt);font-size:14.5px">El curso más el acompañamiento para hacer tu primera importación. Para quien quiere hacerlo con alguien al lado, a un precio de entrada.</p>
         </div>
         <div>
-          <div class="pc-price"><b data-price></b><span data-mod></span></div>
-          <a class="btn btn-line btn-w" data-wa href="#contacto" target="_blank" rel="noopener" style="margin-top:12px">Quiero el Plan Inicial <span class="ar">&#8599;</span></a>
+          <div class="pc-price"><b data-price>$190.000</b><span data-mod>pago único</span></div>
+          <a class="btn btn-line btn-w" data-wa href="https://wa.me/5491160374306?text=Hola%20Mat%C3%ADas%2C%20quiero%20el%20Plan%20Inicial%20%28%24190.000%29." target="_blank" rel="noopener" style="margin-top:12px">Quiero el Plan Inicial <span class="ar">&#8599;</span></a>
         </div>
       </article>
     </div>
@@ -584,37 +684,37 @@ footer{border-top:1px solid var(--borde);padding:52px 0 96px}
       <div class="pc-grid g3">
         <article class="pc" data-prod="ml">
           <span class="pc-tag">1 a 1</span>
-          <h3 data-name></h3>
+          <h3 data-name>Asesoría de Mercado Libre</h3>
           <p>Publicaciones, precios, reputación y catálogo. Revisamos tu cuenta, encontramos qué te está frenando las ventas y lo corregimos con vos adentro de la plataforma.</p>
-          <div class="pc-price"><b data-price></b><span data-mod></span></div>
+          <div class="pc-price"><b data-price>$400.000</b><span data-mod>programa completo</span></div>
           <ul class="pc-req"><li>Sirve tanto para arrancar de cero como para destrabar una cuenta que dejó de vender.</li></ul>
-          <a class="btn btn-line" data-wa href="#contacto" target="_blank" rel="noopener">Quiero la asesoría <span class="ar">&#8599;</span></a>
+          <a class="btn btn-line" data-wa href="https://wa.me/5491160374306?text=Hola%20Mat%C3%ADas%2C%20quiero%20la%20Asesor%C3%ADa%20de%20Mercado%20Libre%20%28%24400.000%29." target="_blank" rel="noopener">Quiero la asesoría <span class="ar">&#8599;</span></a>
         </article>
         <article class="pc pc-top" data-prod="importacion">
           <span class="pc-tag">La más elegida</span>
-          <h3 data-name></h3>
+          <h3 data-name>Asesoría 1 a 1 de Importación</h3>
           <p>La personalizada. Hacemos juntos tu importación con el método 72 horas.</p>
-          <div class="pc-price"><b data-price></b><span data-mod></span></div>
+          <div class="pc-price"><b data-price>$450.000</b><span data-mod>programa completo</span></div>
           <ul class="pc-req">
             <li>Método 72 horas, con videollamada.</li>
             <li>Filtramos proveedores verificados y te enseño a hablarles.</li>
             <li>Grupo con el despachante de aduana para cotizar y cerrar el envío.</li>
             <li>Acompañamiento hasta que la mercadería llega a tu puerta.</li>
           </ul>
-          <a class="btn btn-fill" data-wa href="#contacto" target="_blank" rel="noopener">Quiero la asesoría <span class="ar">&#8599;</span></a>
+          <a class="btn btn-fill" data-wa href="https://wa.me/5491160374306?text=Hola%20Mat%C3%ADas%2C%20quiero%20la%20Asesor%C3%ADa%201%20a%201%20de%20Importaci%C3%B3n%20%28%24450.000%29." target="_blank" rel="noopener">Quiero la asesoría <span class="ar">&#8599;</span></a>
         </article>
         <article class="pc" data-prod="ia">
           <span class="pc-tag">Por entregable</span>
-          <h3 data-name></h3>
+          <h3 data-name>Asesoría de IA</h3>
           <p>Aprendés a usar la IA en tu negocio: armás páginas web y aplicaciones sin saber programar. Trabajamos sobre una idea tuya hasta que existe, está publicada y funciona.</p>
-          <div class="pc-price"><b data-price></b><span data-mod></span></div>
+          <div class="pc-price"><b data-price>$500.000</b><span data-mod>hasta terminar tu proyecto</span></div>
           <ul class="pc-req">
             <li>Necesitás una computadora. Desde el celular no se puede.</li>
             <li>Necesitás un plan pago de Claude Pro.</li>
             <li>Cierra cuando tu herramienta está publicada y andando, no cuando se acaban las clases.</li>
             <li>No hay cantidad fija de videollamadas: vamos al ritmo que puedas seguir.</li>
           </ul>
-          <a class="btn btn-line" data-wa href="#contacto" target="_blank" rel="noopener">Quiero la asesoría de IA <span class="ar">&#8599;</span></a>
+          <a class="btn btn-line" data-wa href="https://wa.me/5491160374306?text=Hola%20Mat%C3%ADas%2C%20quiero%20la%20Asesor%C3%ADa%20de%20IA%20%28%24500.000%29." target="_blank" rel="noopener">Quiero la asesoría de IA <span class="ar">&#8599;</span></a>
         </article>
       </div>
     </div>
@@ -624,7 +724,7 @@ footer{border-top:1px solid var(--borde);padding:52px 0 96px}
       <article class="pc pc-wide" data-prod="combo">
         <div>
           <span class="pc-tag">Combo</span>
-          <h3 data-name></h3>
+          <h3 data-name>Combo Importá y Vendé</h3>
           <p style="color:var(--gris-txt);font-size:14.5px">El circuito completo: traés el producto desde China y lo publicás en Mercado Libre con la estructura armada.</p>
           <ul class="pc-req">
             <li>Asesoría 1 a 1 de Importación completa, con el método 72 horas.</li>
@@ -632,9 +732,9 @@ footer{border-top:1px solid var(--borde);padding:52px 0 96px}
           </ul>
         </div>
         <div>
-          <div class="pc-price"><b data-price></b><span data-mod></span></div>
-          <p class="pc-save" data-save></p>
-          <a class="btn btn-fill btn-w" data-wa href="#contacto" target="_blank" rel="noopener">Quiero el combo <span class="ar">&#8599;</span></a>
+          <div class="pc-price"><b data-price>$800.000</b><span data-mod>Importación + Mercado Libre</span></div>
+          <p class="pc-save" data-save>Por separado suman $850.000. Ahorrás $50.000.</p>
+          <a class="btn btn-fill btn-w" data-wa href="https://wa.me/5491160374306?text=Hola%20Mat%C3%ADas%2C%20quiero%20el%20Combo%20Import%C3%A1%20y%20Vend%C3%A9%20%28%24800.000%29." target="_blank" rel="noopener">Quiero el combo <span class="ar">&#8599;</span></a>
         </div>
       </article>
     </div>
@@ -648,7 +748,7 @@ footer{border-top:1px solid var(--borde);padding:52px 0 96px}
           <p style="color:var(--gris-txt);font-size:14.5px">Si preferís que lo armemos nosotros: la web de tu marca, una herramienta para tu operación o plantillas para tu contenido.</p>
         </div>
         <div>
-          <a class="btn btn-line btn-w" data-wa-text="Hola Matías, quiero un presupuesto de un servicio a medida (web, aplicación o plantillas con IA)." href="#contacto" target="_blank" rel="noopener">Pedí presupuesto <span class="ar">&#8599;</span></a>
+          <a class="btn btn-line btn-w" data-wa-text="Hola Matías, quiero un presupuesto de un servicio a medida (web, aplicación o plantillas con IA)." href="https://wa.me/5491160374306?text=Hola%20Mat%C3%ADas%2C%20quiero%20un%20presupuesto%20de%20un%20servicio%20a%20medida%20%28web%2C%20aplicaci%C3%B3n%20o%20plantillas%20con%20IA%29." target="_blank" rel="noopener">Pedí presupuesto <span class="ar">&#8599;</span></a>
         </div>
       </article>
     </div>
@@ -657,7 +757,7 @@ footer{border-top:1px solid var(--borde);padding:52px 0 96px}
 </div></section>
 
 <section class="pad-s"><div class="wrap">
-  <a class="cta-s rv" data-wa-text="Hola Matías, te escribo desde la web de InnovaSmart. No sé cuál me conviene." href="#contacto" target="_blank" rel="noopener">
+  <a class="cta-s rv" data-wa-text="Hola Matías, te escribo desde la web de InnovaSmart. No sé cuál me conviene." href="https://wa.me/5491160374306?text=Hola%20Mat%C3%ADas%2C%20te%20escribo%20desde%20la%20web%20de%20InnovaSmart.%20No%20s%C3%A9%20cu%C3%A1l%20me%20conviene." target="_blank" rel="noopener">
     <div><span class="eb">¿No sabés cuál elegir?</span><h3>Contame tu objetivo y te digo qué hacer</h3></div>
     <span class="big-ar">&#8599;</span>
   </a>
@@ -712,7 +812,7 @@ footer{border-top:1px solid var(--borde);padding:52px 0 96px}
   <p class="lede rv">Cuatro aplicaciones que usamos para nuestra propia operación. <b>Las mismas herramientas que les damos a nuestros clientes, hechas con IA y sin equipo de programadores.</b></p>
   <div class="tl-grid rv"><a class="tl" href="https://importar-calculador-innovasmart-4.onrender.com" target="_blank" rel="noopener"><img src="img/blog-1.webp" alt="Herramienta ImportAR de InnovaSmart: calculadora de costo de importación" width="1024" height="572" loading="lazy" decoding="async"><div class="tl-b"><div class="tl-top"><h3>ImportAR</h3><span class="tl-st">Abrir</span></div><p>Calculadora de costo puesto en Argentina. Cargás producto, cantidad y peso, y te dice cuánto termina saliendo con flete, impuestos y el dólar del día.</p></div></a><a class="tl" href="https://productfinder-ia.vercel.app" target="_blank" rel="noopener"><img src="img/blog-2.webp" alt="Herramienta ProductFinder IA de InnovaSmart: lectura de demanda de productos" width="1024" height="572" loading="lazy" decoding="async"><div class="tl-b"><div class="tl-top"><h3>ProductFinder IA</h3><span class="tl-st">Abrir</span></div><p>Market Reader: busca productos y lee la demanda antes de comprar, para no traer algo que después no se vende.</p></div></a><div class="tl tl-off" aria-disabled="true"><img src="img/blog-3.webp" alt="Herramienta MeLi Connect de InnovaSmart: panel de Mercado Libre" width="1024" height="572" loading="lazy" decoding="async"><div class="tl-b"><div class="tl-top"><h3>MeLi Connect</h3><span class="tl-st is-off">Uso interno</span></div><p>Conecta la cuenta de Mercado Libre y trae publicaciones, ventas y precios a un solo panel.</p></div></div><div class="tl tl-off tl-solo" aria-disabled="true"><div class="tl-b"><div class="tl-top"><h3>ProductScout IA</h3><span class="tl-st is-off">Uso interno</span></div><p>Rastrea productos y precios de la competencia y avisa cuándo conviene entrar a un nicho.</p></div></div></div>
   <div class="rv" style="margin-top:28px">
-    <a class="btn btn-line" data-wa-text="Hola Matías, quiero armar mi propia herramienta con IA." href="#contacto" target="_blank" rel="noopener">Quiero armar la mía <span class="ar">&#8599;</span></a>
+    <a class="btn btn-line" data-wa-text="Hola Matías, quiero armar mi propia herramienta con IA." href="https://wa.me/5491160374306?text=Hola%20Mat%C3%ADas%2C%20quiero%20armar%20mi%20propia%20herramienta%20con%20IA." target="_blank" rel="noopener">Quiero armar la mía <span class="ar">&#8599;</span></a>
   </div>
 </div></section>
 
@@ -721,11 +821,7 @@ footer{border-top:1px solid var(--borde);padding:52px 0 96px}
   <p class="eb rv">Contenido</p>
   <h2 class="sec rv">Cómo pensamos el negocio</h2>
   <p class="lede rv">Videos sobre importación, venta online y qué funciona hoy en Argentina.</p>
-  <div class="vd-grid rv">
-    <div class="vd">
-      <div class="vd-h"><h3>Cómo empezar a importar</h3><span class="vd-s">YouTube</span></div>
-      <div class="ratio"><iframe src="https://www.youtube.com/embed/PY61vN7_NP8" title="Cómo empezar a importar, InnovaSmart en YouTube" loading="lazy" allowfullscreen allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div>
-    </div>
+  <div class="rv" style="margin-top:30px;max-width:560px">
     <a class="vd tk" href="https://www.tiktok.com/@matyfortin/video/7525105648812510470" target="_blank" rel="noopener">
       <span class="vd-s">TikTok</span>
       <h3>Tips de importación</h3>
@@ -758,7 +854,7 @@ footer{border-top:1px solid var(--borde);padding:52px 0 96px}
   <p class="eb rv">Medios de pago</p>
   <h2 class="sec rv">Pagá como te quede mejor</h2>
   <div class="py-grid rv"><span class="py">Mercado Pago</span><span class="py">Ualá</span><span class="py">Visa</span><span class="py">Mastercard</span><span class="py">Transferencia bancaria</span><span class="py">Naranja X</span><span class="py">MODO</span><span class="py">Tarjeta de crédito</span></div>
-  <p class="lede rv">¿Dudas con el pago? <a data-wa-text="Hola Matías, tengo una duda sobre los medios de pago." href="#contacto" target="_blank" rel="noopener" style="color:var(--accent)">Escribime por WhatsApp</a></p>
+  <p class="lede rv">¿Dudas con el pago? <a data-wa-text="Hola Matías, tengo una duda sobre los medios de pago." href="https://wa.me/5491160374306?text=Hola%20Mat%C3%ADas%2C%20tengo%20una%20duda%20sobre%20los%20medios%20de%20pago." target="_blank" rel="noopener" style="color:var(--accent)">Escribime por WhatsApp</a></p>
 </div></section>
 
 <!-- ========== 9. PREGUNTAS FRECUENTES ========== -->
@@ -780,11 +876,11 @@ footer{border-top:1px solid var(--borde);padding:52px 0 96px}
     </details>
     <details>
       <summary>¿Qué pasa si compro el kit y después quiero la asesoría?</summary>
-      <p>Si contratás la asesoría dentro de los <span data-dias></span> días de comprar el kit, te descontamos lo que pagaste por el kit (<span data-price-of="kit"></span>).</p>
+      <p>Si contratás la asesoría dentro de los <span data-dias>7</span> días de comprar el kit, te descontamos lo que pagaste por el kit (<span data-price-of="kit">$39.900</span>).</p>
     </details>
     <details>
       <summary>¿Cómo pago?</summary>
-      <p>Mercado Pago, Ualá, Visa, Mastercard, transferencia bancaria, Naranja X, MODO o tarjeta de crédito. El Kit Importador con IA se compra en Hotmart.</p>
+      <p>Mercado Pago, Ualá, Visa, Mastercard, transferencia bancaria, Naranja X, MODO o tarjeta de crédito. El Kit Importador con IA se paga online y tenés acceso inmediato.</p>
     </details>
   </div>
 </div></section>
@@ -797,14 +893,14 @@ footer{border-top:1px solid var(--borde);padding:52px 0 96px}
     <h2 class="sec rv" style="margin-top:12px">Contame tu objetivo<br>y te digo qué hacer</h2>
     <p class="lede rv" style="text-align:center">Una charla de 15 minutos para entender en qué estás. Si te puedo ayudar, te propongo por dónde. Si no, también te lo digo.</p>
     <div class="h-act rv">
-      <a class="btn b-wh" data-wa-text="Hola Matías, contame qué me conviene. Mi situación es:" href="#contacto" target="_blank" rel="noopener">Hablar por WhatsApp <span class="ar">&#8594;</span></a>
+      <a class="btn b-wh" data-wa-text="Hola Matías, contame qué me conviene. Mi situación es:" href="https://wa.me/5491160374306?text=Hola%20Mat%C3%ADas%2C%20contame%20qu%C3%A9%20me%20conviene.%20Mi%20situaci%C3%B3n%20es%3A" target="_blank" rel="noopener">Hablar por WhatsApp <span class="ar">&#8594;</span></a>
       <a class="btn btn-line" href="#productos">Ver productos</a>
     </div>
   </div>
 </section>
 
 <section id="contacto" class="pad-s"><div class="wrap">
-  <a class="cta-s rv" data-wa-text="Hola Matías, contame qué me conviene. Mi situación es:" href="https://wa.me/5491160374306" target="_blank" rel="noopener">
+  <a class="cta-s rv" data-wa-text="Hola Matías, contame qué me conviene. Mi situación es:" href="https://wa.me/5491160374306?text=Hola%20Mat%C3%ADas%2C%20contame%20qu%C3%A9%20me%20conviene.%20Mi%20situaci%C3%B3n%20es%3A" target="_blank" rel="noopener">
     <div><span class="eb">Contacto</span><h3>Hablar por WhatsApp ahora</h3></div>
     <span class="big-ar">&#8599;</span>
   </a>
@@ -818,7 +914,7 @@ footer{border-top:1px solid var(--borde);padding:52px 0 96px}
     <div style="font-weight:700;font-size:1.1rem">InnovaSmart</div>
     <div class="ft-c">© 2026 InnovaSmart. Todos los derechos reservados.</div>
   </div>
-  <nav class="ft-links" aria-label="Enlaces del pie"><a href="#metodo">Método 72 horas</a><a href="#productos">Productos</a><a href="#testimonios">Testimonios</a><a href="#herramientas">Herramientas</a><a href="#faq">Preguntas</a><a data-wa-text="Hola Matías, te escribo desde la web de InnovaSmart." href="https://wa.me/5491160374306" target="_blank" rel="noopener">Contacto</a><a href="privacidad.html">Privacidad</a><a href="terminos.html">Términos</a></nav>
+  <nav class="ft-links" aria-label="Enlaces del pie"><a href="#metodo">Método 72 horas</a><a href="#productos">Productos</a><a href="#testimonios">Testimonios</a><a href="#herramientas">Herramientas</a><a href="#faq">Preguntas</a><a data-wa-text="Hola Matías, te escribo desde la web de InnovaSmart." href="https://wa.me/5491160374306?text=Hola%20Mat%C3%ADas%2C%20te%20escribo%20desde%20la%20web%20de%20InnovaSmart." target="_blank" rel="noopener">Contacto</a><a href="privacidad.html">Privacidad</a><a href="terminos.html">Términos</a></nav>
 </div></div></footer>
 
 <button class="top" id="top-btn" type="button" aria-label="Volver arriba">&#8593;</button>
@@ -849,16 +945,20 @@ footer{border-top:1px solid var(--borde);padding:52px 0 96px}
 
 <script>
 /* =====================================================================
-   CONFIG: precios, links y datos de contacto. Se editan SOLO acá.
+   CONFIG: precios, links y datos de contacto.
+   Los precios están escritos también en el HTML (para Google y los
+   navegadores de Facebook e Instagram). Si cambiás uno, cambialo en los
+   tres lugares: CONFIG, la tarjeta del producto y el JSON-LD del <head>.
+   Al cargar, la página usa CONFIG y pisa lo del HTML.
    Los precios van en pesos argentinos, sin puntos.
    ===================================================================== */
 var CONFIG = {
   whatsapp: '5491160374306',
 
-  // TODO: pegar acá el link de pago de Hotmart del Kit Importador con IA.
+  // TODO: pegar acá el link de pago del Kit Importador con IA.
   // Mientras quede en '#' o vacío, el botón del kit abre WhatsApp con
   // el mensaje "Hola, quiero el Kit Importador con IA".
-  hotmartKit: '#',
+  kitLink: '#',
 
   // Días para descontar el kit si después se contrata la asesoría.
   diasDescuentoKit: 7,
@@ -907,36 +1007,30 @@ var CONFIG = {
   document.querySelectorAll('[data-dias]').forEach(function(el){ el.textContent = CONFIG.diasDescuentoKit; });
   document.querySelectorAll('[data-wa-text]').forEach(function(a){ a.href = wa(a.getAttribute('data-wa-text')); });
 
-  /* botón del kit: Hotmart si hay link, si no WhatsApp */
+  /* botón del kit: link de pago si está cargado, si no WhatsApp */
   var kitBtn = document.getElementById('btn-kit');
-  var hm = (CONFIG.hotmartKit || '').trim();
-  if (hm && hm !== '#'){
-    kitBtn.href = hm;
-    kitBtn.firstChild.textContent = 'Comprar en Hotmart ';
+  var kl = (CONFIG.kitLink || '').trim();
+  if (kl && kl !== '#'){
+    kitBtn.href = kl;
+    kitBtn.firstChild.textContent = 'Comprar el Kit ';
   } else {
     kitBtn.href = wa('Hola, quiero el Kit Importador con IA');
   }
 
-  /* JSON-LD generado desde CONFIG */
-  var ld = {
-    '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    name: 'InnovaSmart',
-    description: 'Importación desde China e inteligencia artificial para vender: asesoría 1 a 1, cursos y guías.',
-    url: 'https://matiasezequielpereira4340-sudo.github.io/InnovaSmart/',
-    image: 'https://matiasezequielpereira4340-sudo.github.io/InnovaSmart/img/og.webp',
-    founder: { '@type': 'Person', name: 'Matías Ezequiel Pereira', jobTitle: 'Importador y mentor' },
-    areaServed: { '@type': 'Country', name: 'Argentina' },
-    contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: '+54-9-11-6037-4306', availableLanguage: 'Spanish' },
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog', name: 'Productos InnovaSmart',
-      itemListElement: Object.keys(P).map(function(k){
-        return { '@type': 'Offer', name: P[k].nombre, price: String(P[k].precio), priceCurrency: 'ARS' };
-      })
-    }
-  };
-  var s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(ld);
-  document.head.appendChild(s);
+
+  /* ---------- video del hero: el iframe recién carga al tocar ---------- */
+  document.querySelectorAll('.yt[data-yt]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.getAttribute('data-yt');
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0';
+      f.title = 'Video de presentación de InnovaSmart';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      btn.innerHTML = ''; btn.appendChild(f);
+      btn.removeAttribute('aria-label'); btn.style.cursor = 'default';
+    }, {once:true});
+  });
 
   /* ---------- header ---------- */
   var hd = document.getElementById('hd');
