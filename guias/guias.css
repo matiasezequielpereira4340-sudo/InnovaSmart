@@ -1,0 +1,66 @@
+/* Guías de InnovaSmart: mismos colores y letra que la portada */
+:root{--negro:#000;--negro-2:#161616;--borde:#2A2A2A;--blanco:#fff;--gris:#A3A5A7;--texto:#D6D8D8;--accent:#FF6B1A;--gut:clamp(18px,4.4vw,56px)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{background:var(--negro);color:var(--texto);font-family:'Poppins',system-ui,sans-serif;font-size:16px;line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.hd{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:12px var(--gut);background:rgba(0,0,0,.92);border-bottom:1px solid var(--borde)}
+.lg{display:flex;align-items:center;gap:9px;font-weight:600;color:var(--blanco);text-decoration:none;margin-right:auto}
+.hd nav{display:flex;gap:18px;font-size:14px}
+.hd nav a{text-decoration:none;padding:10px 0}
+.hd nav a:hover{color:var(--accent)}
+.wrap{max-width:760px;margin:0 auto;padding:0 var(--gut)}
+.miga{font-size:13px;color:var(--gris);padding-top:26px}
+.miga a{text-decoration:none}.miga a:hover{color:var(--accent)}
+h1,h2,h3,strong,th{color:var(--blanco)}
+h1{font-weight:600;font-size:clamp(1.85rem,1.3rem + 2.6vw,3rem);line-height:1.12;letter-spacing:-.015em;margin:14px 0 14px}
+h2{font-weight:600;font-size:clamp(1.35rem,1.1rem + 1.1vw,1.8rem);line-height:1.2;margin:46px 0 12px}
+h3{font-weight:600;font-size:1.05rem;line-height:1.35;margin:26px 0 6px}
+p{margin-bottom:14px}
+main ul,main ol{padding-left:22px;margin-bottom:16px}
+main li{margin-bottom:8px}
+main li::marker{color:var(--accent)}
+main p a,main li a,td a{color:var(--accent);text-underline-offset:3px}
+.fecha{font-size:13.5px;color:var(--gris)}
+.corta{background:var(--accent);color:#000;border-radius:12px;padding:22px 22px 20px;margin:24px 0 8px;font-size:1.06rem;line-height:1.55}
+.corta strong{color:#000}.corta p:last-child{margin:0}
+.corta b{display:block;font-size:.86rem;font-weight:600;margin-bottom:4px}
+.nota{border-left:2px solid var(--accent);padding:2px 0 2px 14px;margin:18px 0;font-size:15px}
+.tabla{overflow-x:auto;margin:18px 0 20px;border:1px solid var(--borde);border-radius:12px;background:var(--negro-2)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--borde)}
+tr:last-child>*{border-bottom:0}
+thead th{font-size:13px;font-weight:600}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.tot>*{color:var(--blanco);font-weight:600;border-top:2px solid var(--accent)}
+.caja{background:var(--negro-2);border:1px solid var(--borde);border-radius:12px;padding:22px 20px;margin:20px 0}
+.caja h2,.caja h3{margin-top:0}
+.campos{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin:14px 0 18px}
+.campos label{font-size:14px;color:var(--texto);display:block}
+.campos input,.campos select{display:block;width:100%;margin-top:6px;min-height:46px;background:#000;color:#fff;border:1px solid #4a4a4a;border-radius:8px;padding:10px 12px;font:inherit;font-size:16px}
+.res{border-top:1px solid var(--borde);padding-top:16px}
+.res .g{font-size:clamp(1.7rem,1.3rem + 1.6vw,2.4rem);font-weight:700;color:var(--accent);line-height:1.15}
+.res dl{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font-size:14.5px;margin-top:14px}
+.res dd{text-align:right;font-variant-numeric:tabular-nums;color:#fff}
+.aviso{color:#FFB48A;font-size:14.5px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:13px 24px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;background:var(--accent);color:#000;text-align:center}
+.btn:hover{background:#fff}
+main p a.btn,.cta a.btn{color:#000}
+.cta{background:var(--negro-2);border:1px solid var(--accent);border-radius:12px;padding:26px 22px;margin:44px 0 10px}
+.cta h2{margin:0 0 8px}.cta p{margin-bottom:18px}
+details{border-bottom:1px solid var(--borde)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font-weight:600;color:#fff}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';color:var(--accent);font-size:24px;font-weight:300;line-height:1.1}
+details[open] summary::after{content:'\2212'}
+details p{padding-bottom:6px}
+.fuentes{font-size:14px;color:var(--gris)}.fuentes li{margin-bottom:6px}
+.lista{list-style:none;padding:0!important;display:grid;gap:14px;margin-top:20px}
+.lista a{display:block;background:var(--negro-2);border:1px solid var(--borde);border-radius:12px;padding:20px;text-decoration:none;color:var(--texto)}
+.lista a:hover{border-color:var(--accent)}
+.lista strong{display:block;font-size:1.08rem;line-height:1.35;margin-bottom:6px}
+footer{border-top:1px solid var(--borde);margin-top:56px;padding:34px 0 60px;font-size:14px;color:var(--gris)}
+footer a{text-decoration:none;margin-right:18px;display:inline-block;padding:6px 0}footer a:hover{color:var(--accent)}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:10px 8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
