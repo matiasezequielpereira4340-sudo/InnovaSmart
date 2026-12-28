@@ -151,9 +151,9 @@ setInterval(()=>{if(solo&&heroV&&!document.hidden&&!window.__quieto&&!abierto())
 /* pantalla completa */
 const ver=$('#ver'),roll=$('#roll'),marco=$('#marco');let antes=null,mio=false;
 const lienzo=y=>{const t=chico.matches?'m':E.m,b=y??roll.scrollTop;marco.className='marco '+t;roll.innerHTML=pagina(t);const s=$('.cub>.s',roll);ajustar(s);fuentes(s);const c=$('canvas',s);if(c)brasas(c);roll.scrollTop=b};
-const abrir=(como='toque')=>{if(abierto())return;parar();antes=document.activeElement;ver.hidden=false;document.documentElement.classList.add('fija');$$('body>header,body>main,body>footer,body>.flot').forEach(x=>x.inert=true);pintarCol();marcar();grupo(chico.matches?(E.n?'':'nombre'):'');lienzo(0);$('#v-x').focus({preventScroll:true});
+const abrir=(como='toque')=>{if(abierto())return;parar();antes=document.activeElement;ver.hidden=false;document.documentElement.classList.add('fija');$$('body>.plazo,body>header,body>main,body>footer,body>.flot').forEach(x=>x.inert=true);pintarCol();marcar();grupo(chico.matches?(E.n?'':'nombre'):'');lienzo(0);$('#v-x').focus({preventScroll:true});
  if(como==='link')med('MuestraRecibida');else{med('MuestraCompleta');armo('completa');try{history.pushState({ver:1},'');mio=true}catch{}}};
-const cerrar=()=>{if(!abierto())return;ver.hidden=true;document.documentElement.classList.remove('fija');$$('[inert]').forEach(x=>{if(x.matches('header,main,footer,.flot'))x.inert=false});roll.innerHTML='';$('.avi',marco)?.remove();portada(false);marcar();textos();(antes&&antes!==document.body?antes:$('#abrir')).focus({preventScroll:true})};
+const cerrar=()=>{if(!abierto())return;ver.hidden=true;document.documentElement.classList.remove('fija');$$('[inert]').forEach(x=>{if(x.matches('.plazo,header,main,footer,.flot'))x.inert=false});roll.innerHTML='';$('.avi',marco)?.remove();portada(false);marcar();textos();(antes&&antes!==document.body?antes:$('#abrir')).focus({preventScroll:true})};
 const salir=()=>{if(mio){mio=false;history.back()}else cerrar()};
 addEventListener('popstate',()=>{mio=false;cerrar()});
 $('#abrir').addEventListener('click',()=>abrir());$('#v-x').addEventListener('click',salir);
@@ -195,7 +195,7 @@ const unir=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+(/^(i|hi)[^ae]/i.te
 const PRECIO=document.querySelector('.p-a .monto').textContent;
 const armar=()=>{const r=$('#a-rubro').value.trim(),n=$$('#a-nec :checked').map(x=>NEC[x.value]),t=$$('#a-ten :checked').map(x=>TEN[x.value][1]);
  const md=n.some(x=>x[1]),m=['Hola Matías, quiero una página web'+(E.n?` para ${E.n}`:' para mi negocio')+'.',r&&`Rubro: ${r}.`,n.length&&`Necesito ${unir(n.map(x=>x[2]))}.`,t.length?`Ya tengo ${unir(t)}.`:'Arranco de cero.',PROMO&&!md&&`Me interesa el lanzamiento de ${PR.dataset.precio}.`,MU.hecha()&&`Mi muestra: ${enlace()}`].filter(Boolean).join('\n');
- $('#globo').textContent=m;$('#enviar').href=wa(m);$('#cual').innerHTML=md?'Con lo que marcaste es un <b>proyecto a medida</b>. Te pasamos el presupuesto por WhatsApp.':`Con lo que marcaste alcanza la <b>Web premium</b>${PROMO?`: ${PR.dataset.precio} de lanzamiento`:`, ${PRECIO}`}.`};
+ $('#globo').textContent=m;$('#enviar').href=wa(m);$('#cual').innerHTML=md?'Con lo que marcaste es un <b>proyecto a medida</b>. Te pasamos el presupuesto y la fecha por WhatsApp.':`Con lo que marcaste alcanza la <b>Web premium</b>${PROMO?`: ${PR.dataset.precio} de lanzamiento`:`, ${PRECIO}`}.`};
 $('#armar').addEventListener('input',armar);armar();
 /* enlaces, menú y barra */
 $$('.wa').forEach(a=>{if(a.dataset.msg&&a.id!=='flot')a.href=wa(a.dataset.msg);a.target='_blank';a.rel='noopener';a.addEventListener('click',()=>med('Contact',{origen:a.dataset.o||'pagina',con_muestra:MU.hecha()?'si':'no'},false))});
