@@ -381,3 +381,4 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 @media (max-width:899px){.h-co{display:contents}.h-co>.campo{order:2}.h-co>.rubros{order:3;margin:-4px 0 0}.h-co>.cotro{order:3;margin:0}.escena{order:4}.h-co>.bt{order:5}.h-co>.pr-h{order:6;margin-top:0}.hero{gap:14px}.baj{max-width:none}.plazo span{display:block;text-wrap:balance}}
 @media (min-width:600px) and (max-width:899px){.vista.q{aspect-ratio:auto;height:380px}}
 @media (max-width:899px){.menu{position:absolute;inset:100% 0 auto}.cab:has(.menu.ab){background:#0d0e10}}
+.s{isolation:isolate}
