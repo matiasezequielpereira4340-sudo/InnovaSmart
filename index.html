@@ -410,44 +410,67 @@ footer{border-top:1px solid var(--borde);padding:52px 0 96px}
 .top.on{opacity:1;pointer-events:auto}
 .top:hover{background:var(--blanco);color:#000}
 
-/* ---------- WIDGET IMPORTAR ---------- */
-#importar-toggle{position:fixed;right:14px;bottom:16px;z-index:105;
+/* ---------- CALCULADORA FLOTANTE ----------
+   La cuenta la hace /guias/calculadora.js, la misma de la guía de costos. */
+#calc-toggle{position:fixed;right:14px;bottom:16px;z-index:105;
   display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;
   background:var(--accent);color:#000;border:0;border-radius:50%;width:48px;height:48px;padding:0;
   font-family:inherit;font-weight:700;font-size:14px;letter-spacing:.01em;
   box-shadow:0 6px 26px rgba(var(--accent-rgb),.28);transition:transform var(--t),box-shadow var(--t)}
-#importar-toggle .lbl{display:none}
-#importar-toggle:hover{transform:translateY(-2px)}
-#importar-panel{position:fixed;right:14px;left:14px;bottom:76px;z-index:106;
-  height:520px;max-height:calc(100svh - 160px);
-  background:var(--negro-2);border:1px solid var(--borde);border-radius:12px;
-  display:none;flex-direction:column;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.65)}
-#importar-panel.is-open{display:flex}
-.ia-head{display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:14px 16px;background:#1F1F1F;border-bottom:1px solid var(--borde)}
-.ia-head .t{font-weight:700;font-size:15px;letter-spacing:-.01em;line-height:1.3}
-.ia-head .s{font-size:11.5px;color:var(--accent);line-height:1.4}
-.ia-close{background:transparent;border:0;color:var(--gris-txt);cursor:pointer;font-size:17px;line-height:1;padding:6px 8px;border-radius:4px}
-.ia-close:hover{color:var(--blanco)}
-#ia-messages{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
-#ia-messages::-webkit-scrollbar{width:4px}
-#ia-messages::-webkit-scrollbar-thumb{background:rgba(var(--accent-rgb),.35);border-radius:2px}
-.ia-row{display:flex}
-.ia-row.bot{justify-content:flex-start}
-.ia-row.user{justify-content:flex-end}
-.ia-bubble{max-width:88%;padding:10px 13px;font-size:14px;line-height:1.6;white-space:pre-wrap;
-  word-break:break-word;border-radius:4px 11px 11px 11px;background:#1F1F1F;border:1px solid var(--borde)}
-.ia-row.user .ia-bubble{border-radius:11px 4px 11px 11px;background:var(--accent);color:#000;border-color:transparent}
-.ia-form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--borde);background:var(--negro)}
-.ia-form input{flex:1;min-width:0;background:#1F1F1F;border:1px solid var(--borde);border-radius:6px;
-  padding:10px 12px;color:var(--blanco);font-family:inherit;font-size:16px}
-.ia-form input::placeholder{color:var(--gris-txt)}
-.ia-form button{width:40px;height:40px;flex-shrink:0;border:0;border-radius:6px;background:var(--accent);
-  color:#000;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.typing span{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);animation:blink 1s infinite}
-.typing span:nth-child(2){animation-delay:.25s}
-.typing span:nth-child(3){animation-delay:.5s}
-@keyframes blink{0%,100%{opacity:.2}50%{opacity:1}}
+#calc-toggle .lbl{display:none}
+#calc-toggle:hover{transform:translateY(-2px)}
+#calc-panel{position:fixed;right:10px;left:10px;bottom:74px;z-index:125;
+  max-height:calc(100dvh - 86px);
+  background:var(--negro-2);border:1px solid var(--borde);border-radius:18px;
+  display:none;flex-direction:column;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.7);
+  transform-origin:100% 100%}
+#calc-panel.is-open{display:flex;animation:cxin .28s cubic-bezier(.2,.8,.3,1)}
+@keyframes cxin{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.cx-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;border-bottom:1px solid var(--borde)}
+.cx-head h2{font-weight:600;font-size:15.5px;letter-spacing:-.01em;line-height:1.3}
+.cx-head p{font-size:12px;color:var(--gris-claro);opacity:.7;line-height:1.4}
+.cx-close{background:transparent;border:1px solid var(--borde);color:var(--blanco);cursor:pointer;font-size:14px;line-height:1;
+  width:38px;height:38px;border-radius:999px;flex-shrink:0;transition:background var(--t),color var(--t)}
+.cx-close:hover{background:var(--blanco);color:#000}
+.cx-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px 16px 16px;
+  scrollbar-width:thin;scrollbar-color:rgba(var(--accent-rgb),.45) transparent}
+.cx-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#000;border:1px solid var(--borde);border-radius:12px;padding:4px}
+.cx-seg button{border:0;background:transparent;color:#C9CBCD;font:inherit;font-size:12.5px;font-weight:600;line-height:1.25;
+  min-height:46px;padding:6px 4px;border-radius:9px;cursor:pointer;transition:background var(--t),color var(--t)}
+.cx-seg button:hover{color:var(--blanco)}
+.cx-seg button[aria-pressed="true"]{background:var(--accent);color:#000}
+.cx-f{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;margin-top:14px}
+.cx-f label{font-size:12.5px;line-height:1.35;color:#C9CBCD;display:block}
+.cx-f input,.cx-f select{display:block;width:100%;height:44px;margin-top:5px;background:#000;border:1px solid #3a3a3a;border-radius:10px;
+  padding:0 12px;color:var(--blanco);font-family:inherit;font-size:16px;font-variant-numeric:tabular-nums;transition:border-color var(--t)}
+.cx-f input:focus,.cx-f select:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px rgba(var(--accent-rgb),.2)}
+.cx-f .w{grid-column:1/-1}
+.cx-det{margin-top:14px;border-top:1px solid var(--borde)}
+.cx-det summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;
+  min-height:46px;font-size:13.5px;font-weight:600}
+.cx-det summary::-webkit-details-marker{display:none}
+.cx-det summary::after{content:'+';color:var(--accent);font-size:20px;font-weight:400;line-height:1}
+.cx-det[open] summary::after{content:'\2212'}
+.cx-det dl{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font-size:13.5px;color:#C9CBCD;padding-bottom:8px}
+.cx-det dd{text-align:right;color:var(--blanco);font-variant-numeric:tabular-nums}
+.cx-leg{font-size:12px;line-height:1.55;color:#A3A5A7;margin-top:6px}
+.cx-leg a{color:var(--blanco);text-decoration:underline;text-underline-offset:3px}
+.cx-res{flex:0 0 auto;border-top:1px solid var(--borde);background:#0C0C0C;padding:13px 16px 14px}
+#r-uni{font-size:clamp(1.35rem,6vw,1.6rem);font-weight:700;color:var(--accent);line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#r-tot{font-size:12.5px;line-height:1.5;color:#D6D8D8;margin-top:4px}
+#r-av{font-size:12.5px;line-height:1.45;color:#FFB48A;margin-top:6px}
+#r-av:empty{display:none}
+.cx-bar{display:flex;gap:3px;height:9px;margin-top:11px}
+.cx-bar i{display:block;border-radius:99px;min-width:3px;flex:1 1 0;transition:flex-grow .35s ease}
+.cx-bar i:nth-child(1){background:var(--blanco)}
+.cx-bar i:nth-child(2){background:var(--accent)}
+.cx-bar i:nth-child(3){background:#6C6E70}
+.cx-key{list-style:none;display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:7px;font-size:12px;line-height:1.5;color:#C9CBCD}
+.cx-key li::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--blanco)}
+.cx-key li:nth-child(2)::before{background:var(--accent)}
+.cx-key li:nth-child(3)::before{background:#6C6E70}
+.cx-res .btn{margin-top:11px;padding:13px 18px}
+@media(max-height:620px){.cx-key{display:none}}
 
 .pad{padding:clamp(56px,8vw,118px) 0}
 .pad-s{padding:clamp(30px,5vw,64px) 0}
@@ -464,9 +487,9 @@ footer{border-top:1px solid var(--borde);padding:52px 0 96px}
   .vs{grid-template-columns:1fr 1fr}
   .tm-track{grid-auto-columns:calc(50% - 6px)}
   .pc-grid.g2,.tl-grid,.mt-grid{grid-template-columns:repeat(2,1fr)}
-  #importar-toggle{right:20px;bottom:20px;width:auto;height:auto;padding:12px 20px;border-radius:999px}
-  #importar-toggle .lbl{display:inline}
-  #importar-panel{left:auto;right:20px;bottom:84px;width:370px}
+  #calc-toggle{right:20px;bottom:20px;width:auto;height:auto;padding:12px 20px;border-radius:999px}
+  #calc-toggle .lbl{display:inline}
+  #calc-panel{left:auto;right:20px;bottom:84px;width:410px;max-height:min(760px,calc(100dvh - 100px))}
   .top{right:20px;bottom:84px}
 }
 @media(min-width:900px){
@@ -951,28 +974,45 @@ footer{border-top:1px solid var(--borde);padding:52px 0 96px}
 
 <button class="top" id="top-btn" type="button" aria-label="Volver arriba">&#8593;</button>
 
-<!-- ========== WIDGET IMPORTAR (chat) ========== -->
-<button id="importar-toggle" type="button" aria-expanded="false" aria-controls="importar-panel" aria-label="Abrir ImportAR, la calculadora de importación">
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-  <span class="lbl">ImportAR</span>
+<!-- ========== CALCULADORA FLOTANTE ========== -->
+<button id="calc-toggle" type="button" aria-expanded="false" aria-controls="calc-panel" aria-label="Abrir la calculadora de importación">
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16.5h.01M12 16.5h.01M16 16.5h.01"/></svg>
+  <span class="lbl">Calculá tu costo</span>
 </button>
 
-<div id="importar-panel" role="dialog" aria-label="ImportAR, calculadora de importación">
-  <div class="ia-head">
+<div id="calc-panel" role="dialog" aria-labelledby="calc-t">
+  <div class="cx-head">
     <div>
-      <div class="t">ImportAR</div>
-      <div class="s">Calculadora de costos · InnovaSmart</div>
+      <h2 id="calc-t">Calculadora de importación</h2>
+      <p>Cuánto te queda puesto en Argentina</p>
     </div>
-    <button class="ia-close" type="button" id="ia-close" aria-label="Cerrar ImportAR">&#10005;</button>
+    <button class="cx-close" type="button" id="calc-close" aria-label="Cerrar la calculadora">&#10005;</button>
   </div>
-  <div id="ia-messages" aria-live="polite"></div>
-  <form class="ia-form" id="ia-form">
-    <label for="ia-input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Consulta para ImportAR</label>
-    <input id="ia-input" type="text" autocomplete="off" placeholder="Ej: 100 auriculares a USD 5 c/u desde China">
-    <button type="submit" aria-label="Enviar consulta">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-    </button>
-  </form>
+  <div class="cx-body" id="calc-body" tabindex="-1">
+    <div class="cx-seg" id="calc-seg" role="group" aria-label="¿Para qué lo traés?">
+      <button type="button" data-uso="courier" aria-pressed="true">Vender, por courier</button>
+      <button type="button" data-uso="general" aria-pressed="false">Vender, con despacho</button>
+      <button type="button" data-uso="uso" aria-pressed="false">Para uso propio</button>
+    </div>
+    <select id="c-uso" class="hide" aria-hidden="true" tabindex="-1"><option value="courier" selected>courier</option><option value="general">general</option><option value="uso">uso</option></select>
+    <div class="cx-f">
+      <label for="c-fob">Mercadería, total USD<input id="c-fob" type="number" inputmode="decimal" min="0" value="1000" autocomplete="off"></label>
+      <label for="c-uni">Unidades<input id="c-uni" type="number" inputmode="numeric" min="1" value="200" autocomplete="off"></label>
+      <label for="c-fle">Flete y seguro, USD<input id="c-fle" type="number" inputmode="decimal" min="0" value="250" autocomplete="off"></label>
+      <label for="c-gas">Gestión, USD<input id="c-gas" type="number" inputmode="decimal" min="0" value="150" autocomplete="off"></label>
+      <label for="c-ara">Arancel, %<input id="c-ara" type="number" inputmode="decimal" min="0" max="35" value="20" autocomplete="off"></label>
+      <label for="c-iva">IVA<select id="c-iva" autocomplete="off"><option value="21">21% (la mayoría)</option><option value="10.5">10,5%</option></select></label>
+      <label for="c-dol" class="w">Dólar oficial, en pesos<input id="c-dol" type="number" inputmode="decimal" min="0" placeholder="Escribí la cotización" autocomplete="off"></label>
+    </div>
+    <details class="cx-det"><summary>Ver la cuenta, renglón por renglón</summary><dl id="r-det"></dl></details>
+    <p class="cx-leg">Los números cargados son un ejemplo. El arancel va de 0% a 35% según la posición arancelaria. Es una estimación: el número final lo da el courier o el despachante. <a href="/guias/cuanto-cuesta-importar-de-china/">Cómo se calcula</a></p>
+  </div>
+  <div class="cx-res">
+    <div aria-live="polite"><div id="r-uni"></div><p id="r-tot"></p><p id="r-av"></p></div>
+    <div class="cx-bar" id="calc-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+    <ul class="cx-key" id="calc-key"><li></li><li></li><li></li></ul>
+    <a class="btn btn-fill btn-w" id="calc-wa" href="https://wa.me/5491160374306?text=Hola%20Mat%C3%ADas%2C%20us%C3%A9%20la%20calculadora%20de%20la%20web%20y%20quiero%20ver%20los%20n%C3%BAmeros%20de%20mi%20producto." target="_blank" rel="noopener">Verlo con Matías por WhatsApp</a>
+  </div>
 </div>
 
 <script>
@@ -1204,106 +1244,51 @@ var CONFIG = {
 </script>
 
 <script>
-/* ───────── IMPORTAR: CALCULADORA (chat) ─────────
-   La cotización del dólar ya no se muestra en pantalla: solo se usa,
-   si está disponible, como dato para el asistente. */
-window.dolarData = {};
+/* ───────── CALCULADORA FLOTANTE ─────────
+   La cuenta la hace /guias/calculadora.js (la misma de la guía): escribe en
+   r-uni, r-tot, r-det y r-av. Acá solo se abre el panel y se dibuja el reparto. */
 (function(){
-  fetch('https://dolarapi.com/v1/dolares')
-    .then(function(r){ return r.json(); })
-    .then(function(data){ data.forEach(function(d){ window.dolarData[d.casa] = d.venta; }); })
-    .catch(function(){});
-})();
-
-(function(){
-  var toggle = document.getElementById('importar-toggle');
-  var panel  = document.getElementById('importar-panel');
-  var msgs   = document.getElementById('ia-messages');
-  var form   = document.getElementById('ia-form');
-  var input  = document.getElementById('ia-input');
-  var open = false, started = false, history = [];
+  var $ = function(i){ return document.getElementById(i); };
+  var toggle = $('calc-toggle'), panel = $('calc-panel'), body = $('calc-body');
+  var det = $('r-det'), uso = $('c-uso'), open = false;
 
   function setOpen(v){
     open = v;
     panel.classList.toggle('is-open', open);
     toggle.setAttribute('aria-expanded', String(open));
-    if (open && !started){
-      started = true;
-      add('bot', '¡Hola! Soy ImportAR.\n\nTe calculo cuánto te sale traer un producto desde China a Argentina.\n\nContame:\n• Qué producto querés importar\n• Cuánto cuesta en USD por unidad\n• Qué cantidad querés traer\n• Cuánto pesa aproximadamente cada unidad');
-    }
-    if (open) setTimeout(function(){ input.focus(); }, 80);
+    if (open){ body.scrollTop = 0; body.focus({preventScroll:true}); }
   }
   toggle.addEventListener('click', function(){ setOpen(!open); });
-  document.getElementById('ia-close').addEventListener('click', function(){ setOpen(false); toggle.focus(); });
+  $('calc-close').addEventListener('click', function(){ setOpen(false); toggle.focus(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && open){ setOpen(false); toggle.focus(); } });
 
-  function add(role, text){
-    var row = document.createElement('div');
-    row.className = 'ia-row ' + (role === 'bot' ? 'bot' : 'user');
-    var b = document.createElement('div');
-    b.className = 'ia-bubble';
-    b.textContent = text;
-    row.appendChild(b);
-    msgs.appendChild(row);
-    msgs.scrollTop = msgs.scrollHeight;
-  }
-  function typingOn(){
-    var row = document.createElement('div');
-    row.className = 'ia-row bot';
-    row.id = 'ia-typing';
-    row.innerHTML = '<div class="ia-bubble typing" style="display:flex;gap:5px;align-items:center"><span></span><span></span><span></span></div>';
-    msgs.appendChild(row);
-    msgs.scrollTop = msgs.scrollHeight;
-  }
-  function typingOff(){ var t = document.getElementById('ia-typing'); if (t) t.remove(); }
-
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var text = input.value.trim();
-    if (!text) return;
-    input.value = '';
-    add('user', text);
-    history.push({ role:'user', content:text });
-    typingOn();
-
-    var d = window.dolarData;
-    var dolarInfo = d.oficial
-      ? 'Cotizaciones actuales (venta): Oficial $' + d.oficial.toLocaleString('es-AR') +
-        ', Blue $' + (d.blue || 0).toLocaleString('es-AR') +
-        ', MEP $' + (d.mep || 0).toLocaleString('es-AR')
-      : 'Cotización no disponible en este momento, usá un valor aproximado.';
-
-    var systemPrompt = 'Sos ImportAR, el asistente de cálculo de importaciones de InnovaSmart, creado por Matías Ezequiel Pereira. Tu función es ayudar a calcular costos de importar productos desde China a Argentina y asesorar sobre regímenes aduaneros.\n\n' +
-'REGÍMENES ADUANEROS ARGENTINOS (explicá la diferencia cuando sea relevante):\n\n' +
-'RÉGIMEN SIMPLIFICADO:\n- Hasta USD 3.000 por envío\n- Hasta 50 kg por bulto\n- SIN límite de veces al año\n- SIN límite de cantidad de productos de la misma especie\n- Ideal para importar volumen de un mismo producto de forma recurrente\n\n' +
-'RÉGIMEN COURIER / PUERTA A PUERTA:\n- Hasta USD 3.000 por envío\n- Hasta 50 kg por bulto\n- Máximo 3 productos de la misma especie\n- Máximo 5 veces por año\n- Ideal para compras personales o variedad de productos\n\n' +
-'CÁLCULO DE COSTOS (estimados orientativos):\n- Flete aéreo desde China: USD 5-12 por kg (según peso/volumen)\n- Flete marítimo: USD 1-3 por kg (más lento, 30-45 días)\n- Siempre usá el dólar oficial para declaración aduanera\n\n' +
-'IMPUESTOS (nunca uses un porcentaje fijo: calculá renglón por renglón, en este orden, y mostrá cada renglón):\n- Si no te dijeron si es para vender o para uso propio, preguntalo antes de calcular, porque la cuenta cambia\n- CIF = mercadería (FOB) + flete y seguro\n- El arancel va de 0% a 35% y depende de la posición arancelaria (NCM) del producto. Si no lo sabés, usá 20% y aclará que es un supuesto\n\n' +
-'A) PARA VENDER (régimen simplificado):\n1. Arancel = CIF x % de arancel\n2. Tasa de estadística = CIF x 3% (tope USD 180 si el CIF no supera USD 10.000)\n3. Base de IVA = CIF + arancel + tasa\n4. IVA = base x 21% (10,5% en productos con IVA reducido)\n5. Percepción de IVA = base x 20% (10% en productos con IVA reducido)\n6. Total de impuestos = arancel + tasa + IVA + percepción de IVA. No lleva percepción de Ganancias\nEjemplo: FOB 1.000 + flete 250 = CIF 1.250. Arancel 20% = 250. Tasa = 37,50. Base = 1.537,50. IVA = 322,88. Percepción de IVA = 307,50. Total de impuestos = 917,88 (73% del CIF). Mercadería + flete + impuestos = 2.167,88\nPara controlar tu cuenta con IVA del 21%, el total de impuestos sobre el CIF da: 45% con arancel 0%, 59% con arancel 10%, 73% con arancel 20%, 95% con arancel 35%\nPor despacho general (más de USD 3.000) se suma percepción de Ganancias = base x 6%\n\n' +
-'B) USO PROPIO (courier / puerta a puerta, sin fin comercial):\n1. Los primeros USD 400 de mercadería (FOB) no pagan arancel ni tasa. Excedente = FOB - 400 (si da negativo, es 0)\n2. Arancel = excedente x % de arancel. Tasa = excedente x 3%\n3. IVA = (CIF + arancel + tasa) x 21%\n4. Total de impuestos = arancel + tasa + IVA. No lleva percepciones\nEjemplo 1: FOB 300 + envío 60 = CIF 360. Arancel 0, tasa 0. IVA = 75,60. Total de impuestos = 75,60\nEjemplo 2: FOB 600 + envío 80 = CIF 680. Excedente = 200. Arancel 20% = 40. Tasa = 6. IVA = 21% de 726 = 152,46. Total de impuestos = 198,46\n\n' +
-'Al final de cada cálculo de impuestos aclará siempre que es una estimación, que el arancel depende de la posición arancelaria (NCM) del producto y que el número final lo confirma el courier o el despachante.\n\n' +
-'PESO Y VOLUMEN - MUY IMPORTANTE:\n- Si el producto pesa más de 1 kg por unidad o es voluminoso (muebles, electrodomésticos grandes, etc.), advertí claramente que el costo de flete puede superar el valor del producto y no ser rentable\n- Calculá el costo de flete en relación al precio de venta esperado\n- Productos ideales para importar: livianos, alto valor por kg (electrónica pequeña, accesorios, joyería, textiles)\n- Productos con mal ratio peso/valor: muebles, herramientas pesadas, electrodomésticos grandes\n\n' +
-'CERTIFICACIONES Y RESTRICCIONES:\n- Si el producto requiere certificación (electrónica con WiFi/Bluetooth → ENACOM, juguetes → IRAM, alimentos → SENASA, medicamentos → ANMAT, etc.), avisá claramente y recomendá contactar a InnovaSmart para asesoría o a un despachante de aduana\n- Productos con intervención previa: armas, químicos, animales, plantas, medicamentos\n\n' +
-'FORMATO DE RESPUESTA:\n- Sé claro, concreto y en argentino (usá "vos", "te", "$", "pesos")\n- Cuando calcules, mostrá el desglose completo con números\n- Si falta información, preguntá lo necesario antes de calcular\n- Siempre terminá con una recomendación accionable\n- Si el negocio no cierra en números, decilo honestamente\n\n' + dolarInfo;
-
-    fetch('https://importar-app.vercel.app/api/chat', {
-      method:'POST',
-      headers:{ 'Content-Type':'application/json' },
-      body: JSON.stringify({ messages: history, systemPrompt: systemPrompt })
-    })
-    .then(function(r){ return r.json(); })
-    .then(function(data){
-      typingOff();
-      var reply = data.reply || 'Hubo un error. Intentá de nuevo.';
-      history.push({ role:'assistant', content:reply });
-      add('bot', reply);
-    })
-    .catch(function(){
-      typingOff();
-      add('bot', 'No pude conectarme. Revisá tu conexión e intentá de nuevo.');
+  var seg = [].slice.call($('calc-seg').children);
+  seg.forEach(function(b){
+    b.addEventListener('click', function(){
+      seg.forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+      uso.value = b.getAttribute('data-uso');
+      uso.dispatchEvent(new Event('change', {bubbles:true}));
     });
   });
+
+  function leer(dd){ return parseFloat(dd.textContent.replace(/[^\d,]/g, '').replace(',', '.')) || 0; }
+  function usd(n){ return 'USD ' + Math.round(n).toLocaleString('es-AR'); }
+  function pintar(){
+    var v = [].map.call(det.querySelectorAll('dd'), leer);
+    if (v.length < 3) return;
+    var cif = v[0], ges = v[v.length - 1], imp = v.slice(1, -1).reduce(function(a, b){ return a + b; }, 0);
+    var partes = [cif, imp, ges], bar = $('calc-bar').children, key = $('calc-key').children;
+    var txt = ['Compra y flete ' + usd(cif), 'Impuestos ' + usd(imp) + (cif ? ' (' + Math.round(imp / cif * 100) + '%)' : ''), 'Gestión ' + usd(ges)];
+    partes.forEach(function(n, i){ bar[i].style.flexGrow = n; bar[i].style.display = n ? '' : 'none'; key[i].textContent = txt[i]; });
+    var modo = {courier:'para vender, por courier', general:'para vender, con despacho general', uso:'para uso propio'}[uso.value];
+    $('calc-wa').href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(
+      'Hola Matías, usé la calculadora de la web: USD ' + ($('c-fob').value || 0) + ' de mercadería, ' + ($('c-uni').value || 1) +
+      ' unidades, flete USD ' + ($('c-fle').value || 0) + ', ' + modo + '. Me da ' + $('r-uni').textContent + '. ¿Lo vemos con mi producto?');
+  }
+  new MutationObserver(pintar).observe(det, {childList:true});
+  pintar();
 })();
 </script>
+<script src="/guias/calculadora.js" defer></script>
 </body>
 </html>
