@@ -105,14 +105,16 @@ const PR=$('.promo'),PROMO=!!PR&&+PR.dataset.libres>0&&(window.__hoy||Date.now()
 const hecha=()=>!!(E.n||E.foto||E.logo||E.c||E.e||(E.k==='otro'&&E.o));
 const colNom=()=>{if(!E.c)return'con sus colores originales';const c=COL.find(x=>x[1]===E.c);return c?`en ${min(c[0])}`:E.c===E.lc?'con el color de mi logo':`en el color ${E.c}`};
 const msg=()=>!hecha()?`Hola Matías, vi la muestra de ${R[E.k].b.toLowerCase()}. Quiero una página para ${R[E.k].u}.`:['Hola Matías, armé la muestra de mi página y la quiero.',E.n&&`Negocio: ${E.n}`,`Rubro: ${rub()}`,`Estilo: ${EST[E.e][0]}, ${colNom()}`,`Mi muestra: ${enlace()}`,(E.logo||E.foto)&&`Tengo ${[E.logo&&'mi logo',E.foto&&'mi foto'].filter(Boolean).join(' y ')} para pasarte.`,PROMO&&`Me interesa el lanzamiento de ${PR.dataset.precio}.`].filter(Boolean).join('\n');
+/* botón final de la muestra: pide la portada, no la compra */
+const msgPortada=()=>[E.n?`Hola Matías, armé la muestra de ${E.n} en tu página. Quiero ver la portada antes de decidir.`:'Hola Matías, armé una muestra en tu página. Quiero ver la portada de mi negocio antes de decidir.',`Rubro: ${rub()}`,(E.logo||E.foto)&&`Tengo ${[E.logo&&'mi logo',E.foto&&'mi foto'].filter(Boolean).join(' y ')} para pasarte.`,`Mi muestra: ${enlace()}`].filter(Boolean).join('\n');
 const guardar=()=>{try{localStorage.setItem('is-muestra',JSON.stringify([E.k,E.e,E.c,E.n,E.o]))}catch{}};
 /* logo y foto: se achican acá mismo y no salen del aparato */
 const achicar=async(f,mx,tipo)=>{const b=await createImageBitmap(f),r=Math.min(1,mx/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.max(1,b.width*r);c.height=Math.max(1,b.height*r);c.getContext('2d').drawImage(b,0,0,c.width,c.height);const o=await new Promise(z=>c.toBlob(z,tipo,.86));return[URL.createObjectURL(o),c]};
 const dominante=c=>{const p=document.createElement('canvas');p.width=p.height=40;const x=p.getContext('2d');x.drawImage(c,0,0,40,40);const d=x.getImageData(0,0,40,40).data,H={};for(let i=0;i<d.length;i+=4){if(d[i+3]<160)continue;const a=[d[i],d[i+1],d[i+2]],M=Math.max(...a),m=Math.min(...a),s=M?(M-m)/M:0;if(s<.28||M<50)continue;const k=a.map(v=>v>>5).join();(H[k]=H[k]||[0,0,0,0]);H[k][0]+=s;a.forEach((v,j)=>H[k][j+1]+=v*s)}const g=Object.values(H).sort((a,b)=>b[0]-a[0])[0];return g?'#'+[1,2,3].map(j=>Math.round(g[j]/g[0]).toString(16).padStart(2,'0')).join(''):''};
-window.MU={$,$$,E,R,EST,COL,QUIETO,wa,esc,nom,rub,slug,tapa,ajustar,fuentes,montar,pagina,brasas,aviso,tocar,med,armo,enlace,leer,msg,guardar,achicar,dominante,hexOk,sobre,hecha,PR,PROMO,recibio:v=>recibida=v};
+window.MU={$,$$,E,R,EST,COL,QUIETO,wa,esc,nom,rub,slug,tapa,ajustar,fuentes,montar,pagina,brasas,aviso,tocar,med,armo,enlace,leer,msg,msgPortada,guardar,achicar,dominante,hexOk,sobre,hecha,PR,PROMO,recibio:v=>recibida=v};
 })();
 (()=>{
-const {$,$$,E,R,EST,COL,QUIETO,wa,esc,nom,rub,slug,ajustar,montar,pagina,brasas,fuentes,aviso,tocar,med,armo,enlace,leer,msg,guardar,achicar,dominante,hexOk,sobre,PR,PROMO,recibio}=MU;
+const {$,$$,E,R,EST,COL,QUIETO,wa,esc,nom,rub,slug,ajustar,montar,pagina,brasas,fuentes,aviso,tocar,med,armo,enlace,leer,msg,msgPortada,guardar,achicar,dominante,hexOk,sobre,PR,PROMO,recibio}=MU;
 $$('[data-promo]').forEach(e=>{if(PROMO)e.hidden=false;else e.remove()});if(PROMO)$('.prec').classList.add('pa');
 const chico=matchMedia('(max-width:899px)'),vd=$('#vd'),vm=$('#vm'),vq=$('#vq'),ca=$('#ca'),cb=$('#cb');
 const suave=QUIETO?'auto':'smooth';
@@ -133,7 +135,7 @@ let heroV=true,cmpV=false,cmpViejo=true;
 const portada=entra=>{if(chico.matches){vd.innerHTML='';vm.innerHTML='';montar(vq,'q',entra)}else{vq.innerHTML='';montar(vd,'d',entra);montar(vm,'m',entra)}cmpViejo=true;if(cmpV){comparar();cmpViejo=false}};
 const textos=()=>{const n=E.n,q=wa(msg());$$('.dir-m').forEach(x=>x.textContent=slug(nom())+'.com.ar');
  $('#abrir').textContent=n?`Ver la página de ${n}`:'Ver la página completa';$('#v-tit').textContent=n?`Muestra de ${n}`:'Tu página de muestra';
- $$('.quiero').forEach(a=>a.href=q);$('#flot').href=q;const pb=$('#pr-bt');if(pb)pb.href=E.n||E.e||E.c?q:wa(`Hola Matías, quiero uno de los lugares del lanzamiento: web premium con ficha de Google a ${PR.dataset.precio}.`)};
+ $$('.quiero').forEach(a=>a.href=wa(msgPortada()));$('#flot').href=q;const pb=$('#pr-bt');if(pb)pb.href=E.n||E.e||E.c?q:wa(`Hola Matías, quiero uno de los lugares del lanzamiento: web premium con ficha de Google a ${PR.dataset.precio}.`)};
 const marcar=()=>{$$('.rubros [data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===E.k));$$('#estilos button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.e===E.e));$$('#colores button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===E.c));$$('.cotro').forEach(x=>x.hidden=E.k!=='otro');$$('.nombre').forEach(x=>{if(x.value.trim()!==E.n&&x!==document.activeElement)x.value=E.n});$$('.otro').forEach(x=>{if(x.value.trim()!==E.o&&x!==document.activeElement)x.value=E.o})};
 const abierto=()=>!ver.hidden;
 const todo=(entra=true)=>{if(abierto())lienzo();else portada(entra);marcar();textos();guardar();armar()};
